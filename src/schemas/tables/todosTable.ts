@@ -3,21 +3,20 @@ import {
   boolean,
   index,
   pgTable,
-  serial,
   text,
   uniqueIndex,
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
 /// Local imports
-import { timestamps } from "@/schemas/common";
+import { timestamps, cursor } from "@/schemas/common";
 
 export const todosTable = pgTable(
   "todos",
   {
     /// Core fields
     id: uuid("id").primaryKey().defaultRandom(),
-    cursor: serial("cursor").notNull().unique(),
+    cursor,
 
     /// Todo fields
     title: varchar("title", { length: 255 }).notNull(),
