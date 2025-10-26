@@ -5,6 +5,7 @@ import {
   DATABASE_SCHEMA_PATH,
   DATABASE_MIGRATIONS_DIR,
 } from "./src/configs/constants";
+import { POSTGRES_CONNECTION_URL } from "@/configs/environment";
 
 /** @notice Drizzle configuration */
 export default defineConfig({
@@ -12,6 +13,6 @@ export default defineConfig({
   out: DATABASE_MIGRATIONS_DIR,
   dialect: "postgresql",
   dbCredentials: {
-    url: "postgresql://root:root@localhost:5432/pagination_cache_db",
+    url: POSTGRES_CONNECTION_URL,
   },
 });
